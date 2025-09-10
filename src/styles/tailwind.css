@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Colors */
+    --color-background: #F7FAFC; /* gray-50 */
+    --color-foreground: #1A202C; /* gray-900 */
+    --color-border: rgba(0, 0, 0, 0.08); /* transparent black */
+    --color-input: #FFFFFF; /* white */
+    --color-ring: #3182CE; /* blue-600 */
+    
+    /* Card Colors */
+    --color-card: #FFFFFF; /* white */
+    --color-card-foreground: #1A202C; /* gray-900 */
+    
+    /* Popover Colors */
+    --color-popover: #FFFFFF; /* white */
+    --color-popover-foreground: #1A202C; /* gray-900 */
+    
+    /* Muted Colors */
+    --color-muted: #F7FAFC; /* gray-50 */
+    --color-muted-foreground: #718096; /* gray-500 */
+    
+    /* Primary Colors */
+    --color-primary: #2D3748; /* gray-800 */
+    --color-primary-foreground: #FFFFFF; /* white */
+    
+    /* Secondary Colors */
+    --color-secondary: #4A5568; /* gray-600 */
+    --color-secondary-foreground: #FFFFFF; /* white */
+    
+    /* Accent Colors */
+    --color-accent: #3182CE; /* blue-600 */
+    --color-accent-foreground: #FFFFFF; /* white */
+    
+    /* Destructive Colors */
+    --color-destructive: #E53E3E; /* red-600 */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    
+    /* Success Colors */
+    --color-success: #38A169; /* green-600 */
+    --color-success-foreground: #FFFFFF; /* white */
+    
+    /* Warning Colors */
+    --color-warning: #D69E2E; /* yellow-600 */
+    --color-warning-foreground: #1A202C; /* gray-900 */
+    
+    /* Error Colors */
+    --color-error: #E53E3E; /* red-600 */
+    --color-error-foreground: #FFFFFF; /* white */
+    
+    /* Surface Color */
+    --color-surface: #FFFFFF; /* white */
+    
+    /* Text Colors */
+    --color-text-primary: #1A202C; /* gray-900 */
+    --color-text-secondary: #718096; /* gray-500 */
+  }
+  
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Confidence Indicators */
+  .confidence-indicator {
+    @apply transition-opacity duration-300 ease-out;
+    opacity: 0.6;
+  }
+  
+  .confidence-indicator.high {
+    opacity: 1.0;
+  }
+  
+  /* Contextual Micro-interactions */
+  .product-card {
+    @apply transition-transform duration-200 ease-out;
+  }
+  
+  .product-card:hover {
+    transform: scale(1.02);
+  }
+  
+  /* Intelligent Loading States */
+  .skeleton {
+    @apply bg-gradient-to-r from-muted via-background to-muted bg-[length:200%_100%];
+    animation: shimmer 1.5s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  /* Smart Visual Hierarchy */
+  .fluid-text-sm {
+    font-size: clamp(0.875rem, 2vw, 1rem);
+  }
+  
+  .fluid-text-base {
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
+  }
+  
+  .fluid-text-lg {
+    font-size: clamp(1.125rem, 3vw, 1.25rem);
+  }
+  
+  .fluid-text-xl {
+    font-size: clamp(1.25rem, 3.5vw, 1.5rem);
+  }
+  
+  .fluid-text-2xl {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+  }
+  
+  /* Contextual Overlays */
+  .modal-backdrop {
+    backdrop-filter: blur(8px);
+    @apply bg-black/20;
+  }
+  
+  /* Progressive Disclosure */
+  .expandable-section {
+    @apply transition-all duration-300 ease-in-out overflow-hidden;
+  }
+  
+  .expandable-section.collapsed {
+    max-height: 0;
+  }
+  
+  .expandable-section.expanded {
+    max-height: 1000px;
+  }
+  
+  /* Elevation System */
+  .elevation-1 {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+  }
+  
+  .elevation-2 {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  }
+  
+  .elevation-3 {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+  
+  .elevation-4 {
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+  }
+  
+  .elevation-5 {
+    box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Adaptive Spacing */
+  .adaptive-gap {
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+  
+  .adaptive-padding {
+    padding: clamp(1rem, 2vw, 2rem);
+  }
+  
+  .adaptive-margin {
+    margin: clamp(1rem, 2vw, 2rem);
+  }
+}
+
+@layer utilities {
+  /* Custom Animation Timing */
+  .ease-smart {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Border Radius Scale */
+  .rounded-xs {
+    border-radius: 4px;
+  }
+  
+  .rounded-sm {
+    border-radius: 8px;
+  }
+  
+  .rounded-md {
+    border-radius: 12px;
+  }
+  
+  /* Text Contrast Utilities */
+  .text-contrast-high {
+    color: var(--color-text-primary);
+  }
+  
+  .text-contrast-medium {
+    color: var(--color-text-secondary);
+  }
+  
+  /* AI Feature Highlights */
+  .ai-highlight {
+    @apply border-2 border-accent rounded-sm;
+  }
+.ai-processing  {
+    @apply animate-pulse;
+  }
+}
